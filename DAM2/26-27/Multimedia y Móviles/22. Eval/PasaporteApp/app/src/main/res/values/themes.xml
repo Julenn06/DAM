@@ -1,0 +1,7 @@
+<resources>
+    <style name="Base.Theme.PasaporteApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/nagusia</item>
+    </style>
+
+    <style name="Theme.PasaporteApp" parent="Base.Theme.PasaporteApp" />
+</resources>

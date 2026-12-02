@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nagusia">#9CC4F0</color>
+    <color name="txartela">#2A2D31</color>
+    <color name="laburpena">#24364A</color>
+    <color name="ikonoa">#8AB4F8</color>
+    <color name="berdea">#2E5E32</color>
+    <color name="laranja">#7A4A10</color>
+    <color name="gorria">#7A2A2A</color>
+    <color name="gorri_testua">#FF8A80</color>
+</resources>

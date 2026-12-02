@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">PasaporteApp</string>
+
+    <string name="hasiera">Hasiera</string>
+    <string name="nire_pasaportea">Nire pasaportea</string>
+    <string name="galdetegia">Galdetegia</string>
+    <string name="ezarpenak">Ezarpenak</string>
+
+    <string name="bilatu_herrialdea">Bilatu herrialdea…</string>
+    <string name="guztiak">Guztiak</string>
+    <string name="africa">Africa</string>
+    <string name="americas">Americas</string>
+    <string name="asia">Asia</string>
+    <string name="europe">Europe</string>
+    <string name="oceania">Oceania</string>
+    <string name="hiriburu_gabe">Hiriburu gabe</string>
+    <string name="sare_errorea">Errorea datuak deskargatzean. Begiratu konexioa.</string>
+    <string name="bandera">Bandera</string>
+    <string name="pasaportean">Pasaportean</string>
+
+    <string name="hiriburua">Hiriburua</string>
+    <string name="eskualdea">Eskualdea</string>
+    <string name="azpieskualdea">Azpieskualdea</string>
+    <string name="biztanleria">Biztanleria</string>
+    <string name="azalera">Azalera</string>
+    <string name="hizkuntzak">Hizkuntzak</string>
+    <string name="monetak">Monetak</string>
+    <string name="biztanleria_formatua">%s biz.</string>
+    <string name="azalera_formatua">%s km²</string>
+    <string name="bidaia_planifikatu">Bidaia planifikatu</string>
+    <string name="pasaportera_gehitua">Bisitatu gisa markatuta</string>
+    <string name="pasaportetik_kendua">Pasaportetik kenduta</string>
+
+    <string name="herrialde_kopurua">%d herrialde bisitatu dituzu</string>
+    <string name="pasaportea_hutsik">Oraindik ez duzu herrialderik bisitatu</string>
+    <string name="oharrik_ez">Oharrik ez</string>
+    <string name="editatu_oharra">Oharra editatu</string>
+    <string name="ezabatu">Ezabatu</string>
+    <string name="bidaiaren_oharra">Bidaiaren oharra</string>
+    <string name="gorde">Gorde</string>
+    <string name="utzi">Utzi</string>
+    <string name="onartu">Onartu</string>
+
+    <string name="egunak">Egunak</string>
+    <string name="bidaiariak">Bidaiariak</string>
+    <string name="bidaia_estiloa">Bidaia estiloa</string>
+    <string name="motxilaria">Motxilaria</string>
+    <string name="estandarra">Estandarra</string>
+    <string name="luxua">Luxua</string>
+    <string name="motxilaria_aukera">Motxilaria · 50 € eguneko</string>
+    <string name="estandarra_aukera">Estandarra · 100 € eguneko</string>
+    <string name="luxua_aukera">Luxua · 250 € eguneko</string>
+    <string name="bidaia_asegurua">Bidaia asegurua (+5 € eguneko)</string>
+    <string name="kalkulatu">Kalkulatu</string>
+
+    <string name="xehetasuna">Xehetasuna</string>
+    <string name="estiloa">Estiloa</string>
+    <string name="asegurua">Asegurua</string>
+    <string name="estiloa_formatua">%1$s (%2$d € eguneko)</string>
+    <string name="eskualdea_formatua">%1$s (×%2$.1f)</string>
+    <string name="ihesaldi_merkea">Ihesaldi merkea</string>
+    <string name="bidaia_moderatua">Bidaia moderatua</string>
+    <string name="bidaia_handia">Bidaia handia</string>
+    <string name="berriro_kalkulatu">Berriro kalkulatu</string>
+
+    <string name="zein_herrialde">Zein herrialderena da bandera hau?</string>
+    <string name="hurrengoa">Hurrengoa</string>
+    <string name="emaitza_testua">%1$d / %2$d asmatu dituzu</string>
+    <string name="errekorra_testua">Errekorra: %d</string>
+    <string name="berriro_jokatu">Berriro jokatu</string>
+
+    <string name="modu_iluna">Modu iluna</string>
+    <string name="zerrendako_zutabeak">Zerrendako zutabeak</string>
+    <string name="galdetegiaren_errekorra">Galdetegiaren errekorra</string>
+    <string name="puntuazio_onena">Puntuazio onena: %d</string>
+    <string name="errekorra_ezabatu">Errekorra ezabatu</string>
+    <string name="bisitatutako_herrialdeak">Bisitatutako herrialdeak: %d</string>
+    <string name="pasaportea_hustu">Pasaportea hustu</string>
+    <string name="errekorra_galdera">Ziur zaude errekorra ezabatu nahi duzula?</string>
+    <string name="pasaportea_galdera">Ziur zaude pasaporteko herrialde guztiak ezabatu nahi dituzula?</string>
+    <string name="errekorra_ezabatuta">Errekorra ezabatuta</string>
+    <string name="pasaportea_hustuta">Pasaportea hustuta</string>
+</resources>

@@ -1,8 +1,13 @@
 package servidor.modelo;
 
-import java.io.*;
-import java.net.*;
-import java.util.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class ServerModel extends Thread {
 	private static final int PUERTO = 5000;
@@ -25,12 +30,12 @@ public class ServerModel extends Thread {
 	public void run() {
 		try {
 			serverSocket = new ServerSocket(PUERTO);
-		listener.onMensaje("Zerbitzaria hasita " + PUERTO + " portuan");
-		listener.onMensaje("Konexioak zain...");
+			listener.onMensaje("Zerbitzaria hasita " + PUERTO + " portuan");
+			listener.onMensaje("Konexioak zain...");
 			while (ejecutando && numeroClientes < MAX_CLIENTES) {
 				Socket clienteSocket = serverSocket.accept();
 
-			// Stream-ak sortu (GARRANTZITSUA: lehenik output, gero input)
+				// Stream-ak sortu (GARRANTZITSUA: lehenik output, gero input)
 				ObjectOutputStream salida = new ObjectOutputStream(clienteSocket.getOutputStream());
 				salida.flush();
 				ObjectInputStream entrada = new ObjectInputStream(clienteSocket.getInputStream());
@@ -48,7 +53,7 @@ public class ServerModel extends Thread {
 // Konexio mezua bezero guztiei bidali
 				enviarMensajeATodos(nickname + " txatean sartzen da");
 
-			// Haria sortu bezero honen mezuak jasotzeko
+				// Haria sortu bezero honen mezuak jasotzeko
 				Thread hiloRecepcion = new HiloRecepcion(entrada, salida, nickname);
 				hiloRecepcion.start();
 			}
@@ -63,13 +68,13 @@ public class ServerModel extends Thread {
 		ejecutando = false;
 		try {
 // Deskonexio seinalea bezero guztiei bidali
-		synchronized (clientesConectados) {
-			for (ObjectOutputStream salida : clientesConectados) {
-				try {
-					salida.writeObject("*");
-					salida.flush();
-				} catch (IOException e) {
-					// Bidaltzean erroreak ezikusi
+			synchronized (clientesConectados) {
+				for (ObjectOutputStream salida : clientesConectados) {
+					try {
+						salida.writeObject("*");
+						salida.flush();
+					} catch (IOException e) {
+						// Bidaltzean erroreak ezikusi
 					}
 				}
 			}
@@ -118,7 +123,7 @@ public class ServerModel extends Thread {
 					String mensaje = (String) entrada.readObject();
 
 					if (mensaje.equals("*")) {
-					// Bezeroa deskonektatzen da
+						// Bezeroa deskonektatzen da
 						synchronized (clientesConectados) {
 							clientesConectados.remove(salida);
 							numeroClientes--;
@@ -127,7 +132,7 @@ public class ServerModel extends Thread {
 						enviarMensajeATodos(nickname + "-ek txatetik irten da");
 						break;
 					} else {
-					// Mezua bezero guztiei birbidali
+						// Mezua bezero guztiei birbidali
 						String mensajeCompleto = nickname + ": " + mensaje;
 						listener.onMensaje(mensajeCompleto);
 						enviarMensajeATodos(mensajeCompleto);

@@ -1,8 +1,8 @@
 package main;
 
 import java.io.Serializable;
-import java.util.Date;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  * Pertsona klasea - Objektuak sarean bidali ahal izateko Serializable

@@ -1,7 +1,15 @@
 package servidor.vista;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 
 public class ServerView extends JFrame {
 	/**
@@ -25,21 +33,21 @@ public class ServerView extends JFrame {
 	private void initComponents() {
 		setLayout(new BorderLayout());
 
-	// Panel goikoa - Bezero kopurua
-	JPanel panelSuperior = new JPanel(new FlowLayout(FlowLayout.LEFT));
-	panelSuperior.add(new JLabel("Konektatutako bezeroak:"));
+		// Panel goikoa - Bezero kopurua
+		JPanel panelSuperior = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		panelSuperior.add(new JLabel("Konektatutako bezeroak:"));
 		txtNumClientes = new JTextField("0", 5);
 		txtNumClientes.setEditable(false);
 		panelSuperior.add(txtNumClientes);
 		add(panelSuperior, BorderLayout.NORTH);
 
-	// Panel zentrala - TextArea mezuentzat
+		// Panel zentrala - TextArea mezuentzat
 		txtAreaMensajes = new JTextArea();
 		txtAreaMensajes.setEditable(false);
 		JScrollPane scrollPane = new JScrollPane(txtAreaMensajes);
 		add(scrollPane, BorderLayout.CENTER);
 
-	// Panel behekoa - Irten botoia
+		// Panel behekoa - Irten botoia
 		JPanel panelInferior = new JPanel();
 		btnSalir = new JButton("Irten");
 		panelInferior.add(btnSalir);

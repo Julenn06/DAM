@@ -1,7 +1,9 @@
 package cliente.modelo;
 
-import java.io.*;
-import java.net.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
 
 public class ClientModel {
 	private static final String HOST = "localhost";
@@ -93,7 +95,7 @@ public class ClientModel {
 					String mensaje = (String) entrada.readObject();
 
 					if (mensaje.equals("*")) {
-					// Zerbitzaria itxi da
+						// Zerbitzaria itxi da
 						listener.onServidorCerrado();
 						conectado = false;
 						break;

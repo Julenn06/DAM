@@ -1,10 +1,11 @@
 package cliente.controlador;
 
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+
 import cliente.modelo.ClientModel;
 import cliente.vista.ClientViewChat;
 import cliente.vista.ClientViewLogin;
-import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 
 public class ClientController implements ClientModel.ClientModelListener {
 	private ClientModel modelo;
@@ -36,9 +37,9 @@ public class ClientController implements ClientModel.ClientModelListener {
 		vistaChat = new ClientViewChat(nickname);
 
 		// Listeners konfiguratu
-		vistaChat.getBtnEnviar().addActionListener(_ -> enviarMensaje());
-		vistaChat.getTxtMensaje().addActionListener(_ -> enviarMensaje());
-		vistaChat.getBtnSalir().addActionListener(_ -> salir());
+		vistaChat.getBtnEnviar().addActionListener(e -> enviarMensaje());
+		vistaChat.getTxtMensaje().addActionListener(e -> enviarMensaje());
+		vistaChat.getBtnSalir().addActionListener(e -> salir());
 
 		vistaChat.setVisible(true);
 	}

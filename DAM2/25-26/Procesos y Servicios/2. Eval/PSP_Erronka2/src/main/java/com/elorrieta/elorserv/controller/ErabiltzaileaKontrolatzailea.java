@@ -3,11 +3,6 @@ package com.elorrieta.elorserv.controller;
 import java.util.Collections;
 import java.util.List;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
-import jakarta.transaction.Transactional;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,6 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.elorrieta.elorserv.model.Erabiltzailea;
 import com.elorrieta.elorserv.model.Ordutegia;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
 
 @RestController
 @RequestMapping("/users")

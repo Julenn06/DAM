@@ -2,12 +2,6 @@ package com.elorrieta.elorserv.controller;
 
 import java.util.Objects;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.NoResultException;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
-import jakarta.servlet.http.HttpSession;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,6 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.elorrieta.elorserv.model.Erabiltzailea;
 import com.elorrieta.elorserv.model.ErabiltzaileaDTO;
 import com.elorrieta.elorserv.model.SaioaHasieraEskaera;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @RequestMapping("/login")

@@ -15,13 +15,11 @@ public interface ErabiltzaileaRepository extends JpaRepository<Erabiltzailea, In
 	Optional<Erabiltzailea> findByEmailAndPassword(String email, String password);
 
 	List<Erabiltzailea> findByMotaId(Integer motaId);
-	
-	// Obtener alumnos de un profesor (basado en los ciclos de los módulos que imparte)
-	@Query("SELECT DISTINCT u FROM Erabiltzailea u " +
-	       "JOIN Matrikulazioa m ON m.erabiltzailea.id = u.id " +
-	       "JOIN Modulua mod ON mod.zikloa.id = m.zikloa.id " +
-	       "JOIN Ordutegia h ON h.modulua.id = mod.id " +
-	       "WHERE h.erabiltzailea.id = :profeId AND u.mota.id = 4")
+
+	// Obtener alumnos de un profesor (basado en los ciclos de los módulos que
+	// imparte)
+	@Query("SELECT DISTINCT u FROM Erabiltzailea u " + "JOIN Matrikulazioa m ON m.erabiltzailea.id = u.id "
+			+ "JOIN Modulua mod ON mod.zikloa.id = m.zikloa.id " + "JOIN Ordutegia h ON h.modulua.id = mod.id "
+			+ "WHERE h.erabiltzailea.id = :profeId AND u.mota.id = 4")
 	List<Erabiltzailea> findAlumnosByProfesorId(@Param("profeId") Integer profeId);
 }
-

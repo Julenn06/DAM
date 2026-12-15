@@ -282,16 +282,16 @@ public class SocketZerbitzaria {
 
 			if (erabiltzaileaOpt.isPresent()) {
 				Erabiltzailea u = erabiltzaileaOpt.get();
-				
+
 				// Verificar que el usuario es profesor (tipo_id = 3)
 				if (u.getMota() == null || u.getMota().getId() != 3) {
 					erantzuna.addProperty("arrakasta", false);
 					erantzuna.addProperty("mezua", "Sarbidea ukatua. Irakasleek bakarrik sar daitezke.");
-					logger.warn("LOGIN ukatua (ez da irakaslea): {} (tipo_id={})", u.getEmail(), 
+					logger.warn("LOGIN ukatua (ez da irakaslea): {} (tipo_id={})", u.getEmail(),
 							u.getMota() != null ? u.getMota().getId() : "null");
 					return gson.toJson(erantzuna);
 				}
-				
+
 				erantzuna.addProperty("arrakasta", true);
 				erantzuna.addProperty("mezua", "Login arrakastatsua");
 				erantzuna.add("erabiltzailea", erabiltzaileaToJson(u));
@@ -312,11 +312,13 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuOrdutegia(Integer irakasleId) {
-		return lortuZerrenda(ordutegiaRepository.findByErabiltzaileaId(irakasleId), this::ordutegiaToJson, "horarios", "Errorea ordutegia lortzean");
+		return lortuZerrenda(ordutegiaRepository.findByErabiltzaileaId(irakasleId), this::ordutegiaToJson, "horarios",
+				"Errorea ordutegia lortzean");
 	}
 
 	private String lortuOrdutegiGuztiak() {
-		return lortuZerrenda(ordutegiaRepository.findAll(), this::ordutegiaToJson, "horarios", "Errorea ordutegia lortzean");
+		return lortuZerrenda(ordutegiaRepository.findAll(), this::ordutegiaToJson, "horarios",
+				"Errorea ordutegia lortzean");
 	}
 
 	private JsonObject ordutegiaToJson(Ordutegia h) {
@@ -332,19 +334,23 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuErabiltzaileak() {
-		return lortuZerrenda(erabiltzaileaRepository.findAll(), this::erabiltzaileaToJson, "users", "Errorea erabiltzaileak lortzean");
+		return lortuZerrenda(erabiltzaileaRepository.findAll(), this::erabiltzaileaToJson, "users",
+				"Errorea erabiltzaileak lortzean");
 	}
 
 	private String lortuErabiltzailea(@NonNull Integer id) {
-		return lortuElementua(erabiltzaileaRepository.findById(id), this::erabiltzaileaToJson, "user", "Ez da erabiltzailerik aurkitu ID honekin: " + id);
+		return lortuElementua(erabiltzaileaRepository.findById(id), this::erabiltzaileaToJson, "user",
+				"Ez da erabiltzailerik aurkitu ID honekin: " + id);
 	}
 
 	private String lortuErabiltzaileakMotaz(Integer motaId) {
-		return lortuZerrenda(erabiltzaileaRepository.findByMotaId(motaId), this::erabiltzaileaToJson, "users", "Errorea erabiltzaileak lortzean");
+		return lortuZerrenda(erabiltzaileaRepository.findByMotaId(motaId), this::erabiltzaileaToJson, "users",
+				"Errorea erabiltzaileak lortzean");
 	}
 
 	private String lortuAlumnoakIrakasleIdBidez(Integer irakasleId) {
-		return lortuZerrenda(erabiltzaileaRepository.findAlumnosByProfesorId(irakasleId), this::erabiltzaileaToJson, "users", "Errorea alumnoak lortzean");
+		return lortuZerrenda(erabiltzaileaRepository.findAlumnosByProfesorId(irakasleId), this::erabiltzaileaToJson,
+				"users", "Errorea alumnoak lortzean");
 	}
 
 	private JsonObject erabiltzaileaToJson(Erabiltzailea u) {
@@ -405,11 +411,11 @@ public class SocketZerbitzaria {
 			}
 
 			erabiltzaileaRepository.save(u);
-			
+
 			erantzuna.addProperty("arrakasta", true);
 			erantzuna.addProperty("mezua", "Erabiltzailea eguneratua");
 			erantzuna.add("erabiltzailea", erabiltzaileaToJson(u));
-			
+
 			logger.info("Erabiltzailea eguneratu da: {} ({})", u.getEmail(), u.getId());
 			return gson.toJson(erantzuna);
 
@@ -421,28 +427,31 @@ public class SocketZerbitzaria {
 
 	private String lortuBilerak() {
 		logger.debug("Lortu bilera guztiak eskaera jasota");
-		String erantzuna = lortuZerrenda(meetingRepository.findAll(), this::bileraToJson, "reuniones", "Errorea bilerak lortzean");
+		String erantzuna = lortuZerrenda(meetingRepository.findAll(), this::bileraToJson, "reuniones",
+				"Errorea bilerak lortzean");
 		logger.debug("Bilerak JSON erantzuna: {}", erantzuna);
 		return erantzuna;
 	}
 
 	private String lortuBilerakIrakasleIdBidez(Integer irakasleId) {
-		return lortuZerrenda(meetingRepository.findByIrakasleaId(irakasleId), this::bileraToJson, "reuniones", "Errorea bilerak lortzean");
+		return lortuZerrenda(meetingRepository.findByIrakasleaId(irakasleId), this::bileraToJson, "reuniones",
+				"Errorea bilerak lortzean");
 	}
 
 	private String lortuBilerakIkasleIdBidez(Integer ikasleId) {
-		return lortuZerrenda(meetingRepository.findByIkasleaId(ikasleId), this::bileraToJson, "reuniones", "Errorea bilerak lortzean");
+		return lortuZerrenda(meetingRepository.findByIkasleaId(ikasleId), this::bileraToJson, "reuniones",
+				"Errorea bilerak lortzean");
 	}
 
 	private JsonObject bileraToJson(Bilera r) {
 		JsonObject obj = new JsonObject();
-		
+
 		// idReunion es obligatorio
 		if (r.getIdBilera() == null) {
 			logger.warn("Bilera sin ID encontrada, se omitirá");
 			return null;
 		}
-		
+
 		obj.addProperty("idReunion", r.getIdBilera().longValue());
 		obj.addProperty("estado", r.getEstado() != null ? r.getEstado() : "");
 		obj.addProperty("estadoEus", r.getEstadoEus() != null ? r.getEstadoEus() : "");
@@ -461,11 +470,13 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuZikloa(@NonNull Integer id) {
-		return lortuElementua(zikloaRepository.findById(id), this::zikloaToJson, "ciclo", "Ez da ziklorik aurkitu ID honekin: " + id);
+		return lortuElementua(zikloaRepository.findById(id), this::zikloaToJson, "ciclo",
+				"Ez da ziklorik aurkitu ID honekin: " + id);
 	}
 
 	private String lortuZikloaIzenez(String izena) {
-		return lortuElementua(zikloaRepository.findByNombre(izena), this::zikloaToJson, "ciclo", "Ez da ziklorik aurkitu izen honekin: " + izena);
+		return lortuElementua(zikloaRepository.findByNombre(izena), this::zikloaToJson, "ciclo",
+				"Ez da ziklorik aurkitu izen honekin: " + izena);
 	}
 
 	private JsonObject zikloaToJson(Zikloa c) {
@@ -480,15 +491,18 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuModulua(@NonNull Integer id) {
-		return lortuElementua(moduluaRepository.findById(id), this::moduluaToJson, "modulo", "Ez da modulurik aurkitu ID honekin: " + id);
+		return lortuElementua(moduluaRepository.findById(id), this::moduluaToJson, "modulo",
+				"Ez da modulurik aurkitu ID honekin: " + id);
 	}
 
 	private String lortuModuluakZikloaz(Integer zikloaId) {
-		return lortuZerrenda(moduluaRepository.findByZikloaId(zikloaId), this::moduluaToJson, "modulos", "Errorea moduluak lortzean");
+		return lortuZerrenda(moduluaRepository.findByZikloaId(zikloaId), this::moduluaToJson, "modulos",
+				"Errorea moduluak lortzean");
 	}
 
 	private String lortuModuluakZikloaKursuz(Integer zikloaId, byte kursua) {
-		return lortuZerrenda(moduluaRepository.findByZikloaIdAndCurso(zikloaId, kursua), this::moduluaToJson, "modulos", "Errorea moduluak lortzean");
+		return lortuZerrenda(moduluaRepository.findByZikloaIdAndCurso(zikloaId, kursua), this::moduluaToJson, "modulos",
+				"Errorea moduluak lortzean");
 	}
 
 	private JsonObject moduluaToJson(Modulua m) {
@@ -503,15 +517,18 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuMatrikulazioak() {
-		return lortuZerrenda(matrikulazioaRepository.findAll(), this::matrikulazioaToJson, "matriculaciones", "Errorea matrikulazioak lortzean");
+		return lortuZerrenda(matrikulazioaRepository.findAll(), this::matrikulazioaToJson, "matriculaciones",
+				"Errorea matrikulazioak lortzean");
 	}
 
 	private String lortuMatrikulazioakIkasleIdBidez(Integer ikasleId) {
-		return lortuZerrenda(matrikulazioaRepository.findByErabiltzaileaId(ikasleId), this::matrikulazioaToJson, "matriculaciones", "Errorea matrikulazioak lortzean");
+		return lortuZerrenda(matrikulazioaRepository.findByErabiltzaileaId(ikasleId), this::matrikulazioaToJson,
+				"matriculaciones", "Errorea matrikulazioak lortzean");
 	}
 
 	private String lortuMatrikulazioakZikloIdBidez(Integer zikloaId) {
-		return lortuZerrenda(matrikulazioaRepository.findByZikloaId(zikloaId), this::matrikulazioaToJson, "matriculaciones", "Errorea matrikulazioak lortzean");
+		return lortuZerrenda(matrikulazioaRepository.findByZikloaId(zikloaId), this::matrikulazioaToJson,
+				"matriculaciones", "Errorea matrikulazioak lortzean");
 	}
 
 	private JsonObject matrikulazioaToJson(Matrikulazioa m) {
@@ -529,7 +546,8 @@ public class SocketZerbitzaria {
 	}
 
 	private String lortuMota(@NonNull Integer id) {
-		return lortuElementua(motaRepository.findById(id), this::motaToJson, "tipo", "Ez da motarik aurkitu ID honekin: " + id);
+		return lortuElementua(motaRepository.findById(id), this::motaToJson, "tipo",
+				"Ez da motarik aurkitu ID honekin: " + id);
 	}
 
 	private JsonObject motaToJson(Mota t) {
@@ -576,7 +594,8 @@ public class SocketZerbitzaria {
 		return gson.toJson(egoera);
 	}
 
-	private <T> String lortuZerrenda(List<T> zerrenda, java.util.function.Function<T, JsonObject> converter, String gakoa, String errorMezua) {
+	private <T> String lortuZerrenda(List<T> zerrenda, java.util.function.Function<T, JsonObject> converter,
+			String gakoa, String errorMezua) {
 		try {
 			JsonObject erantzuna = new JsonObject();
 			JsonArray array = new JsonArray();
@@ -595,7 +614,8 @@ public class SocketZerbitzaria {
 		}
 	}
 
-	private <T> String lortuElementua(Optional<T> optional, java.util.function.Function<T, JsonObject> converter, String gakoa, String errorMezua) {
+	private <T> String lortuElementua(Optional<T> optional, java.util.function.Function<T, JsonObject> converter,
+			String gakoa, String errorMezua) {
 		try {
 			JsonObject erantzuna = new JsonObject();
 			if (optional.isPresent()) {
@@ -641,4 +661,3 @@ public class SocketZerbitzaria {
 		logger.info("Socket zerbitzaria geldituta");
 	}
 }
-

@@ -3,10 +3,6 @@ package com.elorrieta.elorserv.controller;
 import java.util.List;
 import java.util.Map;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +19,10 @@ import com.elorrieta.elorserv.model.Bilera;
 import com.elorrieta.elorserv.model.BileraDTO;
 import com.elorrieta.elorserv.model.Erabiltzailea;
 import com.elorrieta.elorserv.service.BileraZerbitzua;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 
 @RestController
 @RequestMapping("/reuniones")

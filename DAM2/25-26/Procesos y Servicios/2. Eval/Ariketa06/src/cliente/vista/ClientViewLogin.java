@@ -40,8 +40,8 @@ public class ClientViewLogin extends JDialog {
         add(panelInferior, BorderLayout.SOUTH);
         
         // Listeners-ak
-        btnConectar.addActionListener(e -> conectar());
-        txtNickname.addActionListener(e -> conectar());
+        btnConectar.addActionListener(_ -> conectar());
+        txtNickname.addActionListener(_ -> conectar());
     }
     
     private void conectar() {

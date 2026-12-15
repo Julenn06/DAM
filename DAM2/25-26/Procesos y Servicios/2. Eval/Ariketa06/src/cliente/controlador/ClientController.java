@@ -36,9 +36,9 @@ public class ClientController implements ClientModel.ClientModelListener {
 		vistaChat = new ClientViewChat(nickname);
 
 		// Listeners konfiguratu
-		vistaChat.getBtnEnviar().addActionListener(e -> enviarMensaje());
-		vistaChat.getTxtMensaje().addActionListener(e -> enviarMensaje());
-		vistaChat.getBtnSalir().addActionListener(e -> salir());
+		vistaChat.getBtnEnviar().addActionListener(_ -> enviarMensaje());
+		vistaChat.getTxtMensaje().addActionListener(_ -> enviarMensaje());
+		vistaChat.getBtnSalir().addActionListener(_ -> salir());
 
 		vistaChat.setVisible(true);
 	}

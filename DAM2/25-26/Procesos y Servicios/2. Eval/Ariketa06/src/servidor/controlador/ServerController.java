@@ -13,7 +13,7 @@ public class ServerController implements ServerModel.ServerModelListener {
 		modelo = new ServerModel(this);
 
 		// Listeners konfiguratu
-		vista.getBtnSalir().addActionListener(e -> salir());
+		vista.getBtnSalir().addActionListener(_ -> salir());
 
 		// Zerbitzaria hasi
 		modelo.start();
